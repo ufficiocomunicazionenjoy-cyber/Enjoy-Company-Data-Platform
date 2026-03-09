@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enjoy Company Data Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111318;
+    --surface: #181c24;
+    --surface2: #1e2330;
+    --border: rgba(255,255,255,0.07);
+    --accent: #2563eb;
+    --accent2: #3b82f6;
+    --accent-soft: rgba(37,99,235,0.12);
+    --white: #f5f7fa;
+    --muted: rgba(245,247,250,0.45);
+    --gold: #c8a96e;
+    --gold-soft: rgba(200,169,110,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-badge {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent2); border: 1px solid rgba(59,130,246,0.3);
+    padding: 5px 14px; border-radius: 20px;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 20%, rgba(37,99,235,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(200,169,110,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; width: 40px; height: 1px; background: var(--accent2); opacity: 0.5;
+  }
+
+  .hero-logo {
+    margin-bottom: 48px;
+    opacity: 0.95;
+  }
+
+  .hero-logo img {
+    height: 72px;
+    filter: invert(0);
+  }
+
+  .hero-logo-placeholder {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 220px; height: 72px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    max-width: 900px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent2), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 17px; font-weight: 300;
+    color: var(--muted);
+    max-width: 640px; margin: 0 auto 52px;
+    line-height: 1.75;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border-radius: 3px; cursor: pointer; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 14px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border-radius: 3px; cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.5); transform: translateY(-1px); }
+
+  .hero-scroll {
+    position: absolute; bottom: 48px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--muted); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--muted));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  /* SECTIONS COMMON */
+  section {
+    padding: 100px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-full {
+    max-width: none;
+    padding: 100px 0;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .section-label {
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before {
+    content: ''; width: 24px; height: 1px; background: var(--accent2);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 560px;
+    line-height: 1.75;
+    margin-bottom: 56px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%; height: 1px;
+    background: var(--border);
+    margin: 0 60px;
+    width: calc(100% - 120px);
+  }
+
+  /* ────────────────────────────────────────────
+     2. CONTESTO ATTUALE
+  ──────────────────────────────────────────── */
+  .contesto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .contesto-item {
+    background: var(--surface);
+    padding: 36px 40px;
+    position: relative;
+  }
+
+  .contesto-item::before {
+    content: '!';
+    position: absolute; top: 24px; right: 28px;
+    font-size: 11px; color: rgba(239,68,68,0.6);
+    border: 1px solid rgba(239,68,68,0.25);
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600;
+  }
+
+  .contesto-item h3 {
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .contesto-item p {
+    font-size: 14px; color: var(--muted); line-height: 1.65;
+  }
+
+  /* ────────────────────────────────────────────
+     3. FIRST PARTY DATA
+  ──────────────────────────────────────────── */
+  .data-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+
+  .data-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px 28px;
+    background: var(--surface);
+    position: relative;
+    transition: border-color 0.25s;
+  }
+
+  .data-card.featured {
+    border-color: var(--accent);
+    background: linear-gradient(145deg, rgba(37,99,235,0.08), var(--surface));
+  }
+
+  .data-card.featured::before {
+    content: 'Asset proprietario';
+    position: absolute; top: -1px; right: 20px;
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 0 0 4px 4px;
+  }
+
+  .data-card-tag {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 14px;
+  }
+
+  .data-card.featured .data-card-tag { color: var(--accent2); }
+
+  .data-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400;
+    margin-bottom: 16px;
+  }
+
+  .data-card p {
+    font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 20px;
+  }
+
+  .data-tag-list {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+
+  .tag {
+    font-size: 11px; letter-spacing: 0.05em;
+    padding: 4px 10px; border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .tag.good {
+    background: rgba(37,99,235,0.12);
+    color: var(--accent2);
+    border-color: rgba(37,99,235,0.25);
+  }
+
+  .first-party-pillars {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  .pillar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .pillar-icon {
+    font-size: 22px; margin-bottom: 12px;
+  }
+
+  .pillar h4 {
+    font-size: 13px; font-weight: 500; margin-bottom: 6px;
+  }
+
+  .pillar p {
+    font-size: 12px; color: var(--muted); line-height: 1.5;
+  }
+
+  /* ────────────────────────────────────────────
+     4. ARCHITETTURA
+  ──────────────────────────────────────────── */
+  .arch-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .arch-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin-top: 56px;
+  }
+
+  .arch-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .arch-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 28px;
+    text-align: center;
+    min-width: 180px;
+    position: relative;
+  }
+
+  .arch-block.source {
+    border-color: rgba(200,169,110,0.3);
+    background: rgba(200,169,110,0.06);
+    min-width: 220px;
+  }
+
+  .arch-block.cloud {
+    border-color: rgba(37,99,235,0.4);
+    background: rgba(37,99,235,0.08);
+    min-width: 260px;
+  }
+
+  .arch-block.ai {
+    border-color: rgba(139,92,246,0.4);
+    background: rgba(139,92,246,0.08);
+    min-width: 260px;
+  }
+
+  .arch-block-label {
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 6px;
+  }
+
+  .arch-block h4 {
+    font-size: 15px; font-weight: 500;
+  }
+
+  .arch-block p {
+    font-size: 12px; color: var(--muted); margin-top: 4px;
+  }
+
+  .arch-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 0;
+    color: var(--muted);
+    font-size: 18px;
+    height: 40px;
+    justify-content: center;
+  }
+
+  .arch-arrow-line {
+    width: 1px; height: 24px;
+    background: linear-gradient(to bottom, var(--muted), rgba(255,255,255,0.15));
+    margin-bottom: 4px;
+  }
+
+  .arch-outputs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+    width: 100%;
+  }
+
+  .output-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+
+  .output-block .icon { font-size: 20px; margin-bottom: 8px; }
+  .output-block p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  .arch-connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0;
+    position: relative;
+    width: 100%;
+  }
+
+  .arch-connector::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+  }
+
+  .fan-connector {
+    margin: 8px 0 0;
+    width: 100%;
+    height: 40px;
+    position: relative;
+  }
+  .fan-connector svg {
+    width: 100%; height: 100%;
+  }
+
+  /* ────────────────────────────────────────────
+     5. CASI D'USO
+  ──────────────────────────────────────────── */
+  .use-cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .use-case-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px 28px;
+    transition: border-color 0.25s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .use-case-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .use-case-card:hover::after { transform: scaleX(1); }
+  .use-case-card:hover { border-color: rgba(37,99,235,0.25); transform: translateY(-3px); }
+
+  .use-case-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 300;
+    color: rgba(255,255,255,0.06);
+    position: absolute; top: 16px; right: 20px;
+    line-height: 1;
+  }
+
+  .use-case-icon { font-size: 24px; margin-bottom: 16px; }
+
+  .use-case-card h3 {
+    font-size: 15px; font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .use-case-card p {
+    font-size: 13px; color: var(--muted); line-height: 1.65;
+  }
+
+  /* ────────────────────────────────────────────
+     6. SPONSOR
+  ──────────────────────────────────────────── */
+  .sponsor-tiers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .tier-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 28px 24px;
+    background: var(--surface);
+    text-align: center;
+    position: relative;
+  }
+
+  .tier-card.platinum {
+    border-color: rgba(200,169,110,0.4);
+    background: linear-gradient(145deg, rgba(200,169,110,0.08), var(--surface));
+  }
+
+  .tier-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .tier-card.platinum .tier-name { color: var(--gold); }
+
+  .tier-desc {
+    font-size: 12px; color: var(--muted); line-height: 1.65; margin-bottom: 16px;
+  }
+
+  .tier-badge {
+    font-size: 11px; letter-spacing: 0.1em;
+    padding: 5px 12px; border-radius: 20px;
+    display: inline-block;
+  }
+
+  .tier-card:nth-child(1) .tier-badge { background: rgba(255,255,255,0.06); color: var(--muted); }
+  .tier-card:nth-child(2) .tier-badge { background: rgba(192,192,192,0.1); color: #c0c0c0; }
+  .tier-card:nth-child(3) .tier-badge { background: rgba(255,215,0,0.08); color: #ffd700; }
+  .tier-card:nth-child(4) .tier-badge { background: var(--gold-soft); color: var(--gold); }
+
+  .sponsor-evolution {
+    margin-top: 40px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 32px 36px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .evo-from, .evo-to {
+    flex: 1;
+    padding: 20px;
+    border-radius: 4px;
+  }
+
+  .evo-from {
+    background: rgba(255,255,255,0.03);
+    border: 1px dashed var(--border);
+  }
+
+  .evo-to {
+    background: rgba(37,99,235,0.08);
+    border: 1px solid rgba(37,99,235,0.2);
+  }
+
+  .evo-label {
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+  }
+
+  .evo-to .evo-label { color: var(--accent2); }
+
+  .evo-text {
+    font-size: 15px; font-weight: 400; line-height: 1.5;
+  }
+
+  .evo-arrow {
+    font-size: 28px; color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ────────────────────────────────────────────
+     7. ROADMAP
+  ──────────────────────────────────────────── */
+  .roadmap-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .roadmap-timeline {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    margin-top: 56px;
+    position: relative;
+  }
+
+  .roadmap-track {
+    position: absolute;
+    top: 26px; left: 0; right: 0;
+    height: 2px;
+    background: var(--border);
+    z-index: 0;
+  }
+
+  .roadmap-track-fill {
+    position: absolute;
+    top: 26px; left: 0;
+    width: 20%;
+    height: 2px;
+    background: linear-gradient(to right, var(--accent), var(--accent2));
+    z-index: 1;
+    transition: width 0.5s ease;
+  }
+
+  .phase {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .phase-dot {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 20px;
+    transition: border-color 0.25s;
+  }
+
+  .phase:nth-child(1) .phase-dot {
+    border-color: var(--accent);
+    background: rgba(37,99,235,0.15);
+    color: var(--accent2);
+  }
+
+  .phase-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .phase:nth-child(1) .phase-label { color: var(--accent2); }
+
+  .phase-title {
+    font-size: 13px; font-weight: 500;
+    text-align: center; margin-bottom: 8px;
+    padding: 0 12px;
+  }
+
+  .phase-desc {
+    font-size: 12px; color: var(--muted); line-height: 1.55;
+    text-align: center; padding: 0 12px;
+  }
+
+  /* ────────────────────────────────────────────
+     8. IMPATTO STRATEGICO
+  ──────────────────────────────────────────── */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .impact-card {
+    padding: 32px 24px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .impact-icon { font-size: 28px; margin-bottom: 14px; }
+
+  .impact-card h4 {
+    font-size: 14px; font-weight: 500; margin-bottom: 8px;
+  }
+
+  .impact-card p {
+    font-size: 12px; color: var(--muted); line-height: 1.6;
+  }
+
+  /* ────────────────────────────────────────────
+     9. CTA FINALE
+  ──────────────────────────────────────────── */
+  .cta-final {
+    text-align: center;
+    padding: 120px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-final::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(37,99,235,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-final h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 24px;
+    max-width: 700px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  .cta-final p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 500px;
+    margin: 0 auto 48px;
+    line-height: 1.75;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer p {
+    font-size: 12px; color: var(--muted); letter-spacing: 0.05em;
+  }
+
+  .footer-tag {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.15);
+  }
+
+  /* ANIMATE ON SCROLL */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    section { padding: 70px 24px; }
+    .data-compare, .use-cases-grid, .sponsor-tiers, .impact-grid,
+    .first-party-pillars, .arch-outputs { grid-template-columns: 1fr 1fr; }
+    .contesto-grid, .roadmap-timeline { grid-template-columns: 1fr; flex-direction: column; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .hero { padding: 100px 24px 70px; }
+    .sponsor-evolution { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Enjoy Company</span>
+  <ul class="nav-links">
+    <li><a href="#contesto">Contesto</a></li>
+    <li><a href="#dati">First-Party Data</a></li>
+    <li><a href="#architettura">Architettura</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+  <span class="nav-badge">Documento Riservato</span>
+</nav>
+
+<!-- ─── 1. HERO ─── -->
+<section class="hero" id="top">
+  <div class="hero-eyebrow">Progetto di Evoluzione Digitale</div>
+<h1>Enjoy Company<br><em>Data Platform</em></h1>
+  <p class="hero-sub">Dalla gestione operativa alla strategia data-driven: centralizziamo i dati, attiviamo automazioni, misuriamo crescita e sponsor.</p>
+  <div class="hero-ctas">
+    <a href="#architettura" class="btn-primary">Visualizza Architettura</a>
+    <a href="#roadmap" class="btn-secondary">Vedi Roadmap Operativa</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scorri
+  </div>
+</section>
+
+<!-- ─── 2. CONTESTO ATTUALE ─── -->
+<section id="contesto" class="fade-up">
+  <div class="section-label">Punto di partenza</div>
+  <h2 class="section-title">Il contesto attuale</h2>
+  <p class="section-desc">Ogni organizzazione sportiva competitiva nasce da dati operativi. Il passo evolutivo è trasformarli in asset strategici.</p>
+
+  <div class="contesto-grid">
+    <div class="contesto-item">
+      <h3>Dati distribuiti su più sistemi</h3>
+      <p>Le informazioni sui clienti sono frammentate tra InforYou e GIPO Next, senza un punto unico di verità. Ogni analisi richiede estrazione manuale e riconciliazione.</p>
+    </div>
+    <div class="contesto-item">
+      <h3>Comunicazioni prevalentemente manuali</h3>
+      <p>L'invio di comunicazioni a soci, rinnovi e campagne è gestito manualmente, con bassa personalizzazione e difficoltà di misurazione dell'impatto.</p>
+    </div>
+    <div class="contesto-item">
+      <h3>Report frammentati e non automatizzati</h3>
+      <p>Non esiste una dashboard unica per la direzione. I dati vengono aggregati su richiesta, rallentando le decisioni strategiche e operative.</p>
+    </div>
+    <div class="contesto-item">
+      <h3>Sponsor valorizzati in modo tradizionale</h3>
+      <p>I pacchetti sponsor si basano su visibilità fisica e digitale generica. Non è possibile segmentare il pubblico né misurare l'esposizione per target specifico.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 3. FIRST-PARTY DATA ─── -->
+<section id="dati" class="fade-up">
+  <div class="section-label">Il valore dei dati</div>
+  <h2 class="section-title">Non tutti i dati sono uguali</h2>
+  <p class="section-desc">Enjoy Company possiede già il tipo di dato più prezioso disponibile sul mercato: i propri clienti reali.</p>
+
+  <div class="data-compare">
+    <div class="data-card">
+      <div class="data-card-tag">Tipologia 01</div>
+      <h3>Third-Party Data</h3>
+      <p>Dati acquistati da piattaforme o aggregatori. Imprecisi, condivisi con i competitor, soggetti a restrizioni normative crescenti.</p>
+      <div class="data-tag-list">
+        <span class="tag">Proprietà esterna</span>
+        <span class="tag">Scarsa precisione</span>
+        <span class="tag">Costo elevato</span>
+        <span class="tag">Rischio GDPR</span>
+      </div>
+    </div>
+
+    <div class="data-card">
+      <div class="data-card-tag">Tipologia 02</div>
+      <h3>Second-Party Data</h3>
+      <p>Dati ottenuti tramite partnership con terzi. Di qualità superiore al third-party, ma non esclusivi e dipendenti dalla continuità della relazione.</p>
+      <div class="data-tag-list">
+        <span class="tag">Dipendenza da partner</span>
+        <span class="tag">Non esclusivi</span>
+        <span class="tag">Utilità limitata</span>
+      </div>
+    </div>
+
+    <div class="data-card featured">
+      <div class="data-card-tag">Tipologia 03</div>
+      <h3>First-Party Data</h3>
+      <p>Dati raccolti direttamente dai propri clienti: iscrizioni, accessi, frequenze, preferenze, rinnovi. Esclusivi, precisi e in piena conformità GDPR.</p>
+      <div class="data-tag-list">
+        <span class="tag good">Proprietà totale</span>
+        <span class="tag good">Alta precisione</span>
+        <span class="tag good">GDPR compliant</span>
+        <span class="tag good">Unicità</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="first-party-pillars">
+    <div class="pillar">
+      <div class="pillar-icon">🔒</div>
+      <h4>Proprietà</h4>
+      <p>Dati che appartengono solo a Enjoy Company, non condivisibili con la concorrenza.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">🎯</div>
+      <h4>Precisione</h4>
+      <p>Ogni dato riflette un comportamento reale, verificabile e aggiornato.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">♻️</div>
+      <h4>Continuità</h4>
+      <p>L'asset cresce nel tempo con ogni interazione del cliente con la struttura.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">⚖️</div>
+      <h4>Conformità</h4>
+      <p>Raccolti con consenso diretto: pienamente conformi alle normative GDPR.</p>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">🏆</div>
+      <h4>Unicità</h4>
+      <p>Nessun competitor ha accesso a questi dati. È un vantaggio competitivo reale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 4. ARCHITETTURA ─── -->
+<div class="arch-section section-full" id="architettura">
+  <div class="section-inner">
+    <div class="section-label fade-up">Infrastruttura tecnica</div>
+    <h2 class="section-title fade-up">Architettura del sistema</h2>
+    <p class="section-desc fade-up">Un flusso automatizzato che trasforma i dati gestionali in azioni concrete: comunicazioni, report e opportunità sponsor.</p>
+
+    <div class="arch-diagram fade-up">
+
+      <!-- SOURCE -->
+      <div class="arch-row">
+        <div class="arch-block source">
+          <div class="arch-block-label">Origine dati</div>
+          <h4>InforYou</h4>
+          <p>Gestionale locale — server in struttura</p>
+        </div>
+      </div>
+
+      <div class="arch-connector">
+        <div style="text-align:center; padding: 8px 0; position:relative; z-index:2;">
+          <div style="width:1px;height:32px;background:linear-gradient(to bottom, rgba(200,169,110,0.5), var(--accent));margin:0 auto;"></div>
+          <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:4px;">Esportazione automatica schedulata</div>
+        </div>
+      </div>
+
+      <!-- CLOUD -->
+      <div class="arch-row">
+        <div class="arch-block cloud">
+          <div class="arch-block-label">Infrastruttura centralizzata</div>
+          <h4>☁️ Database Cloud Centrale</h4>
+          <p>Unica fonte di verità — aggiornata, sicura, accessibile</p>
+        </div>
+      </div>
+
+      <div class="arch-connector">
+        <div style="text-align:center; padding: 8px 0; position:relative; z-index:2;">
+          <div style="width:1px;height:32px;background:linear-gradient(to bottom, var(--accent), rgba(139,92,246,0.7));margin:0 auto;"></div>
+          <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:4px;">Query intelligente &amp; Segmentazione</div>
+        </div>
+      </div>
+
+      <!-- AI LAYER -->
+      <div class="arch-row">
+        <div class="arch-block ai">
+          <div class="arch-block-label">Layer di elaborazione</div>
+          <h4>✦ Motore AI / Analisi</h4>
+          <p>Segmentazione automatica, cluster comportamentali, trigger</p>
+        </div>
+      </div>
+
+      <div style="margin: 12px 0 20px; text-align:center;">
+        <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);">Output attivati automaticamente</div>
+        <div style="font-size:22px;color:var(--muted);margin-top:4px;">↓</div>
+      </div>
+
+      <!-- OUTPUTS -->
+      <div class="arch-outputs">
+        <div class="output-block">
+          <div class="icon">📧</div>
+          <p>MailUp<br>Email automation</p>
+        </div>
+        <div class="output-block">
+          <div class="icon">💬</div>
+          <p>SMS<br>Comunicazioni dirette</p>
+        </div>
+        <div class="output-block">
+          <div class="icon">📲</div>
+          <p>WhatsApp<br>Engagement conversazionale</p>
+        </div>
+        <div class="output-block">
+          <div class="icon">📊</div>
+          <p>Dashboard<br>Report direzionale</p>
+        </div>
+        <div class="output-block">
+          <div class="icon">🤝</div>
+          <p>Report Sponsor<br>Dati di esposizione</p>
+        </div>
+        <div class="output-block">
+          <div class="icon">🧩</div>
+          <p>Segmenti<br>Cluster avanzati</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ─── 5. CASI D'USO ─── -->
+<section id="casi" class="fade-up">
+  <div class="section-label">Applicazioni concrete</div>
+  <h2 class="section-title">Casi d'uso principali</h2>
+  <p class="section-desc">Dal dato grezzo all'azione: sei scenari operativi che illustrano il potenziale della piattaforma.</p>
+
+  <div class="use-cases-grid">
+    <div class="use-case-card">
+      <div class="use-case-num">01</div>
+      <div class="use-case-icon">🔄</div>
+      <h3>Segmentazione inattivi</h3>
+      <p>Identificazione automatica dei soci che hanno ridotto o interrotto la frequenza. Trigger di comunicazione personalizzata per il re-engagement.</p>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-num">02</div>
+      <div class="use-case-icon">📅</div>
+      <h3>Rinnovi in scadenza</h3>
+      <p>Flusso automatico di notifiche multicanale ai soci prossimi alla scadenza dell'abbonamento, con messaggi adatti al profilo individuale.</p>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-num">03</div>
+      <div class="use-case-icon">🏊</div>
+      <h3>Cluster per disciplina</h3>
+      <p>Segmentazione per attività (nuoto, fitness, camp estivi) che consente comunicazioni rilevanti e promozioni mirate per ogni gruppo.</p>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-num">04</div>
+      <div class="use-case-icon">📈</div>
+      <h3>Analisi frequenza accessi</h3>
+      <p>Monitoraggio continuo dei pattern di accesso: identificazione dei soci ad alta fedeltà e di quelli a rischio abbandono prima che avvenga.</p>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-num">05</div>
+      <div class="use-case-icon">🎯</div>
+      <h3>Sponsor su cluster target</h3>
+      <p>Attivazione di comunicazioni sponsor verso segmenti specifici (es. famiglie, over 40, giovani). Reportistica di esposizione disaggregata per target.</p>
+    </div>
+    <div class="use-case-card">
+      <div class="use-case-num">06</div>
+      <div class="use-case-icon">📋</div>
+      <h3>Report direzionale settimanale</h3>
+      <p>Dashboard automatica con KPI aggregati per la direzione: accessi, conversioni, stato rinnovi, performance canali — senza estrazione manuale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 6. SPONSOR ─── -->
+<section id="sponsor" class="fade-up">
+  <div class="section-label">Evoluzione commerciale</div>
+  <h2 class="section-title">Sponsor data-driven</h2>
+  <p class="section-desc">I pacchetti sponsor evolvono da semplice visibilità a strumenti di comunicazione precisi, verificabili e misurabili.</p>
+
+  <div class="sponsor-tiers">
+    <div class="tier-card">
+      <div class="tier-name">Basic</div>
+      <div class="tier-desc">Visibilità di brand in struttura e sui canali digitali generali. Ideale per presenza locale.</div>
+      <span class="tier-badge">Visibilità generale</span>
+    </div>
+    <div class="tier-card">
+      <div class="tier-name">Silver</div>
+      <div class="tier-desc">Comunicazione ai soci attivi con possibilità di segmentazione per tipologia di abbonamento.</div>
+      <span class="tier-badge">Audience qualificata</span>
+    </div>
+    <div class="tier-card">
+      <div class="tier-name">Gold</div>
+      <div class="tier-desc">Comunicazione su cluster comportamentali specifici con report di esposizione per campagna.</div>
+      <span class="tier-badge">Target segmentato</span>
+    </div>
+    <div class="tier-card platinum">
+      <div class="tier-name">Platinum</div>
+      <div class="tier-desc">Accesso completo alla segmentazione avanzata, campagne multicanale dedicate e report dettagliati per target.</div>
+      <span class="tier-badge">Strategia data-driven</span>
+    </div>
+  </div>
+
+  <div class="sponsor-evolution">
+    <div class="evo-from">
+      <div class="evo-label">Modello tradizionale</div>
+      <div class="evo-text">"Visibilità su pubblico indifferenziato,<br>senza misurazione dell'esposizione."</div>
+    </div>
+    <div class="evo-arrow">→</div>
+    <div class="evo-to">
+      <div class="evo-label">Modello data-driven</div>
+      <div class="evo-text">"Visibilità su target segmentati e misurabili,<br>con report di esposizione certificati."</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 7. ROADMAP ─── -->
+<div class="roadmap-section section-full" id="roadmap">
+  <div class="section-inner">
+    <div class="section-label fade-up">Piano di implementazione</div>
+    <h2 class="section-title fade-up">Roadmap operativa</h2>
+    <p class="section-desc fade-up">Cinque fasi sequenziali, ciascuna con valore autonomo e progressiva estensione delle capacità della piattaforma.</p>
+
+    <div class="roadmap-timeline fade-up">
+      <div class="roadmap-track"></div>
+      <div class="roadmap-track-fill"></div>
+
+      <div class="phase">
+        <div class="phase-dot">1</div>
+        <div class="phase-label">Fase 1 · Attiva</div>
+        <div class="phase-title">Automazione esportazioni</div>
+        <div class="phase-desc">Schedulazione automatica dell'esportazione dati da InforYou. Zero intervento manuale.</div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-dot">2</div>
+        <div class="phase-label">Fase 2</div>
+        <div class="phase-title">Database cloud centrale</div>
+        <div class="phase-desc">Creazione dell'unica fonte di verità in ambiente cloud sicuro e scalabile.</div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-dot">3</div>
+        <div class="phase-label">Fase 3</div>
+        <div class="phase-title">Automazioni marketing</div>
+        <div class="phase-desc">Attivazione di MailUp, SMS e WhatsApp con flussi segmentati e trigger comportamentali.</div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-dot">4</div>
+        <div class="phase-label">Fase 4</div>
+        <div class="phase-title">Dashboard direzionale</div>
+        <div class="phase-desc">KPI in tempo reale per la direzione: accessi, conversioni, rinnovi, performance canali.</div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-dot">5</div>
+        <div class="phase-label">Fase 5</div>
+        <div class="phase-title">Sponsor data-driven</div>
+        <div class="phase-desc">Attivazione del modello sponsor evoluto con reportistica certificata per cluster target.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── 8. IMPATTO STRATEGICO ─── -->
+<section id="impatto" class="fade-up">
+  <div class="section-label">Risultati attesi</div>
+  <h2 class="section-title">Impatto strategico</h2>
+  <p class="section-desc">La piattaforma non è un progetto tecnologico: è la costruzione di un vantaggio competitivo strutturale.</p>
+
+  <div class="impact-grid">
+    <div class="impact-card">
+      <div class="impact-icon">🧭</div>
+      <h4>Controllo decisionale</h4>
+      <p>La direzione dispone di informazioni aggiornate e affidabili per ogni decisione operativa e strategica.</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">💬</div>
+      <h4>Comunicazioni mirate</h4>
+      <p>Ogni messaggio raggiunge il segmento giusto, al momento giusto, sul canale più efficace.</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">🗂️</div>
+      <h4>Zero dispersione dati</h4>
+      <p>Eliminazione dei silos informativi: un'unica piattaforma centralizza tutto il patrimonio informativo.</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">🤝</div>
+      <h4>Sponsor valorizzati</h4>
+      <p>I partner commerciali ricevono dati di esposizione reali, aumentando il valore percepito dei pacchetti.</p>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">🏛️</div>
+      <h4>Asset digitale proprietario</h4>
+      <p>Enjoy Company costruisce un patrimonio informativo esclusivo, che cresce nel tempo e non dipende da terze parti.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 9. CTA FINALE ─── -->
+<div class="cta-final fade-up">
+  <div class="section-label" style="justify-content:center;">Prossimo passo</div>
+  <h2>Costruiamo l'asset digitale<br>proprietario di Enjoy</h2>
+  <p>La Fase 1 può essere avviata in tempi brevi, con impatto immediato sull'operatività e senza disruption ai sistemi esistenti.</p>
+  <a href="#roadmap" class="btn-primary" style="font-size:14px;padding:16px 48px;">Avvio Fase 1</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Enjoy Company · Documento riservato ad uso interno</p>
+  <span class="footer-tag">Enjoy Company Data Platform · Presentazione Direzionale</span>
+  <p style="font-size:11px;color:rgba(255,255,255,0.12);">Classificazione: Confidenziale</p>
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Animate roadmap fill on scroll
+  const roadmapSection = document.getElementById('roadmap');
+  const trackFill = document.querySelector('.roadmap-track-fill');
+
+  if (roadmapSection && trackFill) {
+    const roadmapObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { trackFill.style.width = '100%'; }
+      });
+    }, { threshold: 0.3 });
+    roadmapObs.observe(roadmapSection);
+  }
+</script>
+
+</body>
+</html>
